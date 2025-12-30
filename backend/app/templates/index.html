@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Deepfake Detector</h1>
+        <p class="subtitle">Enter text below to check if it's real or fake</p>
+
+        <form action="/predict" method="post" id="detectForm">
+            <div class="input-group">
+                <label for="text">Text to Analyze:</label>
+                <textarea 
+                    name="text" 
+                    id="text" 
+                    placeholder="Paste or type the text you want to check here..."
+                    required
+                >{% if request.method == 'POST' %}{{ request.form.get('text', '') }}{% endif %}</textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" id="submitBtn">Analyze Text</button>
+                <button type="button" id="clearBtn">Clear</button>
+            </div>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 10px; color: #666;">Analyzing...</p>
+        </div>
+
+        {% if result %}
+        <div class="result-container show {% if result == 'REAL' %}result-real{% else %}result-fake{% endif %}" id="resultContainer">
+            <div class="result-label">Prediction Result</div>
+            <div class="result-value">{{ result }}</div>
+        </div>
+        {% else %}
+        <div class="result-container" id="resultContainer"></div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
